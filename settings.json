@@ -1,0 +1,50 @@
+{
+    "EXTENSION_MAPPING": {
+        "Images": [
+            "jpg",
+            "jpeg",
+            "png",
+            "gif",
+            "webp"
+        ],
+        "Documents": [
+            "pdf",
+            "docx",
+            "doc",
+            "txt",
+            "pptx",
+            "xlsx"
+        ],
+        "Videos": [
+            "mp4",
+            "mkv",
+            "avi"
+        ],
+        "Audio": [
+            "mp3",
+            "wav"
+        ],
+        "Archives": [
+            "zip",
+            "rar",
+            "7z"
+        ],
+        "Code Files": [
+            "py",
+            "java",
+            "cpp",
+            "js",
+            "html",
+            "css"
+        ]
+    },
+    "EXCLUSION_LIST": [
+        ".git",
+        "node_modules",
+        "$RECYCLE.BIN",
+        "__pycache__"
+    ],
+    "LOG_FILE": "logs/operations.log",
+    "REPORT_FILE": "reports/report.txt",
+    "HISTORY_FILE": "logs/history.json"
+}

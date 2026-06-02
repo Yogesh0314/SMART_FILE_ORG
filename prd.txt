@@ -1,0 +1,376 @@
+# Product Requirements Document (PRD)
+
+# Smart File Organizer
+
+## 1. Project Overview
+
+### Project Name
+
+Smart File Organizer
+
+### Project Description
+
+Smart File Organizer is a Python-based desktop utility that automatically organizes files into categorized folders based on their file extensions. The application scans a selected directory, creates folders for different file types, moves files to appropriate locations, detects duplicate files, and generates operation reports.
+
+### Problem Statement
+
+Users often have cluttered folders containing documents, images, videos, archives, and other files mixed together. Manually organizing these files is time-consuming and error-prone.
+
+### Solution
+
+Develop an automated file organization system that categorizes files into structured folders and provides additional management features such as duplicate detection and operation logging.
+
+---
+
+# 2. Objectives
+
+* Automate file organization.
+* Reduce manual file management effort.
+* Detect duplicate files.
+* Generate activity reports.
+* Maintain logs of file movements.
+* Provide an easy-to-use command-line interface.
+
+---
+
+# 3. Target Users
+
+### Primary Users
+
+* Students
+* Developers
+* Office Employees
+* General Computer Users
+
+### User Needs
+
+* Clean Downloads folder.
+* Organize project files.
+* Remove duplicate files.
+* Quickly find important documents.
+
+---
+
+# 4. Technology Stack
+
+### Language
+
+* Python 3
+
+### Libraries
+
+* os
+* shutil
+* hashlib
+* datetime
+* json
+
+### Optional
+
+* tkinter (GUI version later)
+
+---
+
+# 5. Functional Requirements
+
+## Feature 1: Folder Scanning
+
+### Description
+
+User enters a folder path.
+
+### System Actions
+
+* Verify folder exists.
+* Read all files.
+* Ignore system folders.
+* Display total files found.
+
+---
+
+## Feature 2: Automatic File Organization
+
+### Description
+
+System categorizes files according to extensions.
+
+### Categories
+
+Images
+
+* jpg
+* jpeg
+* png
+* gif
+* webp
+
+Documents
+
+* pdf
+* docx
+* doc
+* txt
+* pptx
+* xlsx
+
+Videos
+
+* mp4
+* mkv
+* avi
+
+Audio
+
+* mp3
+* wav
+
+Archives
+
+* zip
+* rar
+* 7z
+
+Code Files
+
+* py
+* java
+* cpp
+* js
+* html
+* css
+
+Others
+
+* Unknown extensions
+
+### Example
+
+Before:
+
+Downloads/
+
+* photo.jpg
+* report.pdf
+* song.mp3
+
+After:
+
+Downloads/
+├── Images/
+│   └── photo.jpg
+
+├── Documents/
+│   └── report.pdf
+
+├── Audio/
+│   └── song.mp3
+
+---
+
+## Feature 3: Duplicate File Detection
+
+### Description
+
+Detect files with identical content.
+
+### Implementation
+
+* Use SHA-256 hashing.
+* Compare file hashes.
+* Display duplicate files.
+
+### Example Output
+
+Duplicate Files Found:
+
+resume_copy.pdf
+resume.pdf
+
+---
+
+## Feature 4: Activity Logging
+
+### Description
+
+Store every file movement operation.
+
+### Log Information
+
+* Timestamp
+* File Name
+* Source Path
+* Destination Path
+
+### Example
+
+2026-06-02 14:25:11
+Moved report.pdf
+Downloads → Documents
+
+---
+
+## Feature 5: Undo Last Organization
+
+### Description
+
+Restore files to original locations.
+
+### Requirements
+
+* Save operation history.
+* Read previous log.
+* Move files back.
+
+---
+
+## Feature 6: Report Generation
+
+### Description
+
+Generate summary report.
+
+### Report Contents
+
+* Total files scanned
+* Total files moved
+* Number of duplicate files
+* Categories created
+* Execution time
+
+### Example
+
+===== ORGANIZATION REPORT =====
+
+Files Scanned: 145
+
+Files Moved: 132
+
+Duplicates Found: 8
+
+Folders Created: 6
+
+Execution Time: 4.5 Seconds
+
+---
+
+# 6. Non-Functional Requirements
+
+### Performance
+
+* Organize 1000+ files within a few seconds.
+
+### Reliability
+
+* No file should be lost during movement.
+
+### Scalability
+
+* Easy to add new categories.
+
+### Usability
+
+* Simple menu-driven interface.
+
+---
+
+# 7. System Flow
+
+Application Start
+
+↓
+
+Display Menu
+
+↓
+
+Select Folder
+
+↓
+
+Scan Files
+
+↓
+
+Organize Files
+
+↓
+
+Detect Duplicates
+
+↓
+
+Generate Logs
+
+↓
+
+Generate Report
+
+↓
+
+Exit
+
+---
+
+# 8. CLI Menu Design
+
+===== SMART FILE ORGANIZER =====
+
+1. Organize Files
+
+2. Find Duplicate Files
+
+3. View Organization Report
+
+4. Undo Last Operation
+
+5. Exit
+
+Enter Choice:
+
+---
+
+# 9. Project Structure
+
+smart-file-organizer/
+
+├── main.py
+
+├── organizer.py
+
+├── duplicate_detector.py
+
+├── logger.py
+
+├── report_generator.py
+
+├── undo_manager.py
+
+├── config.py
+
+├── logs/
+
+│   └── operations.log
+
+├── reports/
+
+│   └── report.txt
+
+└── README.md
+
+---
+
+# 10. Resume Description
+
+Developed a Smart File Organizer using Python that automatically categorizes files into folders based on file type, detects duplicate files using SHA-256 hashing, maintains operation logs, supports undo functionality, and generates organization reports.
+
+---
+
+# 11. Future Enhancements
+
+* GUI using Tkinter
+* Drag-and-drop folder selection
+* Cloud storage integration
+* Scheduled automatic organization
+* AI-based file categorization
+* File preview system
+* Desktop notifications
